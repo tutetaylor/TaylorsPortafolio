@@ -104,6 +104,7 @@
     f.setAttribute("role", "group"); f.setAttribute("aria-label", s("cap.status"));
     ["all"].concat(STATUS).forEach(function (st) {
       var count = st === "all" ? C.capabilities.length : C.capabilities.filter(function (c) { return c.status === st; }).length;
+      if (!count) return;
       var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", capFilter === st);
       b.innerHTML = (st === "all" ? "" : '<span class="key ' + st + '"></span>') + esc(s("cap." + st)) + ' <span style="opacity:.6">' + count + "</span>";
       b.onclick = function () { capFilter = st; renderFilters(); applyFilter(); };
