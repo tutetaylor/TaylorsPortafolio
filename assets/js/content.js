@@ -32,8 +32,8 @@ window.CONTENT = {
     { name: "NumPy", group: "analysis", status: "current", ev: { en: "Used in all four data projects.", es: "Lo usé en los cuatro proyectos de datos." } },
     { name: { en: "Cohorts & RFM", es: "Cohortes y RFM" }, group: "analysis", status: "current", ev: { en: "Customer cohorts project.", es: "Proyecto de cohortes de clientes." } },
     { name: { en: "Data cleaning", es: "Limpieza de datos" }, group: "analysis", status: "current", ev: { en: "Duplicates, bots and mislabeled categories, documented in every project.", es: "Duplicados, bots y categorías mal cargadas, documentados en cada proyecto." } },
-    { name: "Excel", group: "analysis", status: "confirm", ev: { en: "Level to be confirmed.", es: "Nivel a confirmar." } },
-    { name: "Google Sheets", group: "analysis", status: "confirm", ev: { en: "Level to be confirmed.", es: "Nivel a confirmar." } },
+    { name: "Excel", group: "analysis", status: "current", ev: { en: "Advanced level.", es: "Nivel avanzado." } },
+    { name: "Google Sheets", group: "analysis", status: "current", ev: { en: "Advanced level.", es: "Nivel avanzado." } },
 
     { name: "Python", group: "programming", status: "current", ev: { en: "Four data projects and the Nova voice assistant.", es: "Cuatro proyectos de datos y el asistente de voz Nova." } },
     { name: "scikit-learn", group: "programming", status: "current", ev: { en: "Fraud detection and bike demand models.", es: "Modelos de fraude y de demanda de bicis." } },
@@ -43,13 +43,13 @@ window.CONTENT = {
 
     { name: "Matplotlib", group: "viz", status: "current", ev: { en: "Charts in all four notebooks.", es: "Gráficos en los cuatro notebooks." } },
     { name: { en: "Interactive dashboards", es: "Dashboards interactivos" }, group: "viz", status: "current", ev: { en: "One public dashboard per data project.", es: "Un dashboard público por proyecto de datos." } },
-    { name: "Seaborn", group: "viz", status: "confirm", ev: { en: "Level to be confirmed.", es: "Nivel a confirmar." } },
-    { name: "Power BI", group: "viz", status: "confirm", ev: { en: "Level to be confirmed.", es: "Nivel a confirmar." } },
+    { name: "Seaborn", group: "viz", status: "current", ev: { en: "Basic level.", es: "Nivel básico." } },
+    { name: "Power BI", group: "viz", status: "current", ev: { en: "Basic level.", es: "Nivel básico." } },
 
     { name: "SQL", group: "db", status: "current", ev: { en: "Customer cohorts project.", es: "Proyecto de cohortes de clientes." } },
     { name: "MySQL", group: "db", status: "current", ev: { en: "Part of my toolkit.", es: "Parte de mi caja de herramientas." } },
     { name: "PostgreSQL", group: "db", status: "current", ev: { en: "Part of my toolkit.", es: "Parte de mi caja de herramientas." } },
-    { name: { en: "SQL + AI (DP-800)", es: "SQL + IA (DP-800)" }, group: "db", status: "goal", ev: { en: "Microsoft DP-800 certification, to be confirmed.", es: "Certificación Microsoft DP-800, a confirmar." } },
+    { name: { en: "SQL + AI (DP-800)", es: "SQL + IA (DP-800)" }, group: "db", status: "goal", ev: { en: "Goal: Microsoft DP-800 certification (SQL AI Developer).", es: "Objetivo: certificación Microsoft DP-800 (SQL AI Developer)." } },
 
     { name: "Git & GitHub", group: "tools", status: "current", ev: { en: "All my public repositories.", es: "Todos mis repositorios públicos." } },
     { name: "SAP BASIS", group: "tools", status: "current", ev: { en: "Course completed at UTN, 2026.", es: "Curso completado en la UTN, 2026." } },
@@ -155,7 +155,7 @@ window.CONTENT = {
     { lane: "build", start: 2026, end: null, en: "Founded Codexa Studio", es: "Fundé Codexa Studio", state: { en: "Active", es: "Activo" } },
     { lane: "build", start: 2026.6, end: null, en: "Nova voice assistant", es: "Asistente de voz Nova", state: { en: "In development", es: "En desarrollo" } },
     { lane: "build", start: 2026.8, end: 2026.82, en: "Four end-to-end data projects", es: "Cuatro proyectos de datos de punta a punta", state: { en: "Published", es: "Publicados" } },
-    { lane: "next", start: 2027.3, end: 2027.3, placeholder: true, en: "Next milestone, to be defined", es: "Próximo hito, a definir", state: { en: "Pending", es: "Pendiente" } },
-    { lane: "next", start: 2027.8, end: 2027.8, placeholder: true, en: "Microsoft DP-800, to be confirmed", es: "Microsoft DP-800, a confirmar", state: { en: "Goal", es: "Objetivo" } }
+    { lane: "next", start: 2027.2, end: 2027.2, en: "First formal job in IT or data", es: "Primer empleo formal en IT o datos", state: { en: "Next milestone", es: "Próximo hito" } },
+    { lane: "next", start: 2027.6, end: 2027.6, en: "Microsoft DP-800 certification", es: "Certificación Microsoft DP-800", state: { en: "Goal", es: "Objetivo" } }
   ]
 };
