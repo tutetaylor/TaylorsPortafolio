@@ -1,8 +1,8 @@
-/* charts.js — mini librería de gráficos SVG sin dependencias (Mateo Taylor · Codexa) */
+/* charts.js — mini librería de gráficos SVG sin dependencias (Mateo Taylor) */
 (function (g) {
   const NS = 'http://www.w3.org/2000/svg';
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-  const PAL = () => [css('--c1') || '#c5f23a', css('--c2') || '#5fd4c4', css('--c3') || '#f2c14e', css('--c4') || '#e86f5a', css('--c5') || '#9b8cf2', css('--c6') || '#6c7465'];
+  const PAL = () => [css('--c1') || '#00d9ff', css('--c2') || '#176bff', css('--c3') || '#7fb2ff', css('--c4') || '#ff6b81', css('--c5') || '#5b8def', css('--c6') || '#8491a5'];
   const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
   const fmtNum = (v, f) => typeof f === 'function' ? f(v) : (Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : Math.abs(v) >= 1e4 ? (v / 1e3).toFixed(0) + 'k' : Math.abs(v) >= 1e3 ? (v / 1e3).toFixed(1) + 'k' : (Math.round(v * 100) / 100).toString());
 
@@ -136,7 +136,7 @@
       const f = frame(host, Object.assign({}, o, { height: H, margin: { t: 4, r: 6, b: o.colLabels === false ? 4 : 26, l: lw } })), { svg, m, iw } = f;
       const cw = iw / cols, vals = o.values.flat().filter(v => v != null);
       const lo = o.min != null ? o.min : Math.min(...vals), hi = o.max != null ? o.max : Math.max(...vals);
-      const base = o.color || css('--c1') || '#c5f23a';
+      const base = o.color || css('--c1') || '#00d9ff';
       o.rows.forEach((rl, r) => {
         const tx = el('text', { x: m.l - 8, y: m.t + r * cell + cell / 2 + 4, 'text-anchor': 'end', class: 'dc-lab' }, svg); tx.textContent = rl;
         o.cols.forEach((cl, c) => {

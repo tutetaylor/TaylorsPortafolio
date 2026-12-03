@@ -5,10 +5,10 @@
 <title>E-commerce: clientes y cohortes — Mateo Taylor</title>
 <meta name="title-en" content="E-commerce: customers & cohorts — Mateo Taylor">
 <meta name="description" content="Análisis de clientes, cohortes de retención, LTV/CAC por canal y segmentación RFM de una tienda online. Proyecto de Mateo Taylor.">
-<meta name="theme-color" content="#0c0e0b">
+<meta name="theme-color" content="#080b12">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/dash.css">
 </head>
 <body>
@@ -134,41 +134,41 @@
     // mensual
     const M = D.mensual, labs = M.mes.map(mlab);
     if (modo==='ing') DC.line($('#ch-mes'), {labels:labs, area:true, series:[{name:L('Ingresos','Revenue'), data:M.ingresos_usd}], yFmt:v=>'$'+(v/1000).toFixed(0)+'k', tipFmt:fmt.usd});
-    else if (modo==='cli') DC.bars($('#ch-mes'), {labels:labs, stacked:true, series:[{name:L('Nuevos','New'), data:M.clientes_nuevos, color:'#c5f23a'},{name:L('Recurrentes','Returning'), data:M.clientes_recurrentes, color:'#5fd4c4'}], tipFmt:fmt.int});
-    else DC.line($('#ch-mes'), {labels:labs, yMin:60, yMax:100, series:[{name:L('Ticket promedio','Average order'), data:M.ticket_promedio, color:'#f2c14e'}], yFmt:v=>'$'+v.toFixed(0), tipFmt:v=>fmt.usd(v)});
+    else if (modo==='cli') DC.bars($('#ch-mes'), {labels:labs, stacked:true, series:[{name:L('Nuevos','New'), data:M.clientes_nuevos, color:'#00d9ff'},{name:L('Recurrentes','Returning'), data:M.clientes_recurrentes, color:'#176bff'}], tipFmt:fmt.int});
+    else DC.line($('#ch-mes'), {labels:labs, yMin:60, yMax:100, series:[{name:L('Ticket promedio','Average order'), data:M.ticket_promedio, color:'#7fb2ff'}], yFmt:v=>'$'+v.toFixed(0), tipFmt:v=>fmt.usd(v)});
 
     // cohortes
     const C = D.cohortes, rows = C.filas.map((f,i)=>[f,C.valores[i]]).filter(r=>r[1][0]!=null);
     DC.heat($('#ch-coh'), {rows: rows.map(r=>mlab(r[0])), cols: Array.from({length:12},(_,i)=>'M'+(i+1)), values: rows.map(r=>r[1]), min:0, max:.2, showValues:true, fmt:v=>Math.round(v*100)+'%', valueName:L('retención','retention'), cellH:18, labelW:58});
     // curva 2024 vs 2025
     const avg = yr => Array.from({length:12},(_,k)=>{ const v = rows.filter(r=>r[0].startsWith(yr)).map(r=>r[1][k]).filter(x=>x!=null); return v.length? v.reduce((a,b)=>a+b,0)/v.length : null; });
-    DC.line($('#ch-curva'), {labels:Array.from({length:12},(_,i)=>'M'+(i+1)), yMin:0, yMax:.2, series:[{name:L('Cohortes 2024','2024 cohorts'), data:avg('2024')},{name:L('Cohortes 2025','2025 cohorts'), data:avg('2025'), color:'#5fd4c4', dash:true}], yFmt:v=>Math.round(v*100)+'%', tipFmt:v=>fmt.pct(v,1), margin:{l:40}});
+    DC.line($('#ch-curva'), {labels:Array.from({length:12},(_,i)=>'M'+(i+1)), yMin:0, yMax:.2, series:[{name:L('Cohortes 2024','2024 cohorts'), data:avg('2024')},{name:L('Cohortes 2025','2025 cohorts'), data:avg('2025'), color:'#176bff', dash:true}], yFmt:v=>Math.round(v*100)+'%', tipFmt:v=>fmt.pct(v,1), margin:{l:40}});
     $('#ret-kpi').innerHTML = kpi('M1–M6 · 2024', fmt.pct(K.ret_2024,1)) + kpi('M1–M6 · 2025', fmt.pct(K.ret_2025,1));
 
     // canales
     const cs = [...D.canales].sort((a,b)=>b.recompra_180d-a.recompra_180d);
-    DC.bars($('#ch-rec'), {horizontal:true, labels:cs.map(c=>can(c.canal)), labelW:96, series:[{name:'', data:cs.map(c=>c.recompra_180d), colors:cs.map(c=>c.recompra_180d>=.4?'#c5f23a':c.recompra_180d>=.3?'#f2c14e':'#e86f5a')}], xMax:.7, xFmt:v=>fmt.pct(v,0)});
+    DC.bars($('#ch-rec'), {horizontal:true, labels:cs.map(c=>can(c.canal)), labelW:96, series:[{name:'', data:cs.map(c=>c.recompra_180d), colors:cs.map(c=>c.recompra_180d>=.4?'#00d9ff':c.recompra_180d>=.3?'#7fb2ff':'#ff6b81')}], xMax:.7, xFmt:v=>fmt.pct(v,0)});
     const cl = D.canales.filter(c=>c.ltv_cac!=null).sort((a,b)=>b.ltv_cac-a.ltv_cac);
-    DC.bars($('#ch-ltv'), {horizontal:true, labels:cl.map(c=>can(c.canal)), labelW:96, series:[{name:'', data:cl.map(c=>c.ltv_cac), colors:cl.map(c=>c.ltv_cac>=5?'#c5f23a':c.ltv_cac>=3?'#f2c14e':'#e86f5a')}], xFmt:v=>fmt.dec(v,1)+'x'});
+    DC.bars($('#ch-ltv'), {horizontal:true, labels:cl.map(c=>can(c.canal)), labelW:96, series:[{name:'', data:cl.map(c=>c.ltv_cac), colors:cl.map(c=>c.ltv_cac>=5?'#00d9ff':c.ltv_cac>=3?'#7fb2ff':'#ff6b81')}], xFmt:v=>fmt.dec(v,1)+'x'});
     $('#tb-canal').innerHTML = `<thead><tr><th>${L('Canal','Channel')}</th><th class="num">${L('Clientes','Customers')}</th><th class="num">LTV 12m</th><th class="num">CAC</th></tr></thead><tbody>` +
       D.canales.map(c=>`<tr><td>${can(c.canal)}</td><td class="num">${fmt.int(c.clientes)}</td><td class="num">${fmt.usd(c.ltv_12m)}</td><td class="num">${c.cac==null?'—':fmt.usd(c.cac)}</td></tr>`).join('') + '</tbody>';
 
     // RFM
     const R = D.rfm;
-    DC.bars($('#ch-rfm'), {labels:R.map(r=>L(SEG_ES(r.segmento),SEG[r.segmento])), yMax:.4, series:[{name:L('% de clientes','% of customers'), data:R.map(r=>r['% clientes']), color:'#6c7465'},{name:L('% de ingresos','% of revenue'), data:R.map(r=>r['% ingresos']), color:'#c5f23a'}], yFmt:v=>Math.round(v*100)+'%', tipFmt:v=>fmt.pct(v,1), margin:{b:34}});
+    DC.bars($('#ch-rfm'), {labels:R.map(r=>L(SEG_ES(r.segmento),SEG[r.segmento])), yMax:.4, series:[{name:L('% de clientes','% of customers'), data:R.map(r=>r['% clientes']), color:'#8491a5'},{name:L('% de ingresos','% of revenue'), data:R.map(r=>r['% ingresos']), color:'#00d9ff'}], yFmt:v=>Math.round(v*100)+'%', tipFmt:v=>fmt.pct(v,1), margin:{b:34}});
 
     // cupón
     const sin = D.cupon.find(c=>c.grupo==='Sin cupón'), con = D.cupon.find(c=>c.grupo==='Con cupón');
     $('#cup').innerHTML = kpi(L('Recompra 180 d','180-day repurchase'), fmt.pct(con.recompra_180d,0), L('con cupón vs ','with coupon vs ')+fmt.pct(sin.recompra_180d,0)) +
                           kpi(L('LTV 12 meses','12-month LTV'), fmt.usd(con.ltv_12m), L('con cupón vs ','with coupon vs ')+fmt.usd(sin.ltv_12m));
-    DC.bars($('#ch-cup'), {horizontal:true, labels:[L('Sin cupón','No coupon'),L('Con cupón','Coupon')], labelW:90, rowH:34, series:[{name:'LTV', data:[sin.ltv_12m,con.ltv_12m], colors:['#c5f23a','#e86f5a']}], xFmt:fmt.usd});
+    DC.bars($('#ch-cup'), {horizontal:true, labels:[L('Sin cupón','No coupon'),L('Con cupón','Coupon')], labelW:90, rowH:34, series:[{name:'LTV', data:[sin.ltv_12m,con.ltv_12m], colors:['#00d9ff','#ff6b81']}], xFmt:fmt.usd});
 
     // estacional
-    DC.bars($('#ch-est'), {labels:L(MES_ES,MES_EN), series:[{name:L('Índice','Index'), data:D.estacional, colors:D.estacional.map(v=>v>=1.1?'#c5f23a':v>=.95?'#5fd4c4':'#3a4234')}], yMax:1.6, yFmt:v=>v.toFixed(1), tipFmt:v=>fmt.dec(v,2)});
+    DC.bars($('#ch-est'), {labels:L(MES_ES,MES_EN), series:[{name:L('Índice','Index'), data:D.estacional, colors:D.estacional.map(v=>v>=1.1?'#00d9ff':v>=.95?'#176bff':'#2a3650')}], yMax:1.6, yFmt:v=>v.toFixed(1), tipFmt:v=>fmt.dec(v,2)});
 
     // categorías
     $('#tb-cat').innerHTML = `<thead><tr><th>${L('Categoría','Category')}</th><th class="num">${L('% ventas','% sales')}</th><th class="num">${L('Devolución','Returns')}</th></tr></thead><tbody>` +
-      D.categorias.map(c=>`<tr><td>${L(c.categoria,CAT[c.categoria])}</td><td class="num">${fmt.pct(c['% ventas'],0)}</td><td class="num" style="color:${c.tasa_devolucion>=.09?'#e86f5a':'inherit'}">${fmt.pct(c.tasa_devolucion,1)}</td></tr>`).join('') + '</tbody>';
+      D.categorias.map(c=>`<tr><td>${L(c.categoria,CAT[c.categoria])}</td><td class="num">${fmt.pct(c['% ventas'],0)}</td><td class="num" style="color:${c.tasa_devolucion>=.09?'#ff6b81':'inherit'}">${fmt.pct(c.tasa_devolucion,1)}</td></tr>`).join('') + '</tbody>';
 
     // hallazgos y recomendaciones
     const F = L([

@@ -5,10 +5,10 @@
 <title>Marketing: embudo y A/B test — Mateo Taylor</title>
 <meta name="title-en" content="Marketing: funnel & A/B test — Mateo Taylor">
 <meta name="description" content="Análisis del embudo de conversión por canal y dispositivo, y A/B test del checkout con significancia estadística. Proyecto de Mateo Taylor.">
-<meta name="theme-color" content="#0c0e0b">
+<meta name="theme-color" content="#080b12">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/dash.css">
 <style>
 .ab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
@@ -139,26 +139,26 @@
       kpi(L('Ingresos extra por mes','Extra revenue / month'), fmt.usd(D.impacto.diferencia), L('proyección con el IC del bootstrap','projection using the bootstrap CI'));
 
     DC.bars($('#ch-emb'), {horizontal:true, labels:E.map(e=>L(e.etapa,ETAPA[e.etapa])), labelW:130, rowH:38,
-      series:[{name:'', data:E.map(e=>e.sesiones), colors:E.map((e,i)=>i===2?'#e86f5a':'#c5f23a')}],
+      series:[{name:'', data:E.map(e=>e.sesiones), colors:E.map((e,i)=>i===2?'#ff6b81':'#00d9ff')}],
       xFmt:v=>fmt.int(v), tipFmt:v=>fmt.int(v)+' · '+fmt.pct(v/E[0].sesiones,1)+L(' del total',' of total')});
 
     $('#ab').innerHTML = `<div><span>A · ${L('control, 3 pasos','control, 3 steps')}</span><strong>${fmt.pct(r.A,1)}</strong><small>${fmt.int(T.n.A)} checkouts</small></div>
       <div class="win"><span>B · ${L('una página','one page')}</span><strong style="color:var(--acc)">${fmt.pct(r.B,1)}</strong><small>${fmt.int(T.n.B)} checkouts · ${L('mejora relativa ','relative lift ')}+${fmt.pct(r.mejora_relativa,1)}</small></div>`;
     const rows = [{...r, n:'Total'}].concat(T.seg.map(s=>({...s, n:L(...DISP[s.dispositivo])})));
     const lo = -.15, hi = .15, X = v => ((v-lo)/(hi-lo)*100).toFixed(2)+'%';
-    $('#forest').innerHTML = rows.map(s=>{ const ok = s.ic_bajo>0, c = ok?'#c5f23a':'#6c7465';
+    $('#forest').innerHTML = rows.map(s=>{ const ok = s.ic_bajo>0, c = ok?'#00d9ff':'#8491a5';
       return `<div class="fr"><span class="lab">${s.n}</span><div class="bar"><i class="zero" style="left:${X(0)}"></i><i class="ci" style="left:${X(Math.max(lo,s.ic_bajo))};width:calc(${X(Math.min(hi,s.ic_alto))} - ${X(Math.max(lo,s.ic_bajo))});background:${c}"></i><i class="pt" style="left:${X(s.diferencia)};background:${c}"></i></div><span class="val" style="color:${ok?'var(--acc)':'var(--muted)'}">${pp(s.diferencia)}</span></div>`; }).join('');
     $('#scale').innerHTML = '<span>−15</span><span>0</span><span>+15 pp</span>';
 
-    DC.line($('#ch-acum'), {labels:T.acum.fechas, yMin:.5, yMax:.7, series:[{name:L('A · control','A · control'), data:T.acum.A, color:'#6c7465'},{name:L('B · una página','B · one page'), data:T.acum.B, color:'#c5f23a'}], yFmt:v=>Math.round(v*100)+'%', tipFmt:v=>fmt.pct(v,1)});
+    DC.line($('#ch-acum'), {labels:T.acum.fechas, yMin:.5, yMax:.7, series:[{name:L('A · control','A · control'), data:T.acum.A, color:'#8491a5'},{name:L('B · una página','B · one page'), data:T.acum.B, color:'#00d9ff'}], yFmt:v=>Math.round(v*100)+'%', tipFmt:v=>fmt.pct(v,1)});
 
     const C = [...D.canales].sort((a,b)=>b.ingreso_por_sesion-a.ingreso_por_sesion);
-    DC.bars($('#ch-can'), {horizontal:true, labels:C.map(c=>c.canal), labelW:160, series:[{name:'', data:C.map(c=>c.ingreso_por_sesion), colors:C.map(c=>c.ingreso_por_sesion<2?'#e86f5a':'#c5f23a')}], xFmt:v=>'US$ '+fmt.dec(v,2)});
+    DC.bars($('#ch-can'), {horizontal:true, labels:C.map(c=>c.canal), labelW:160, series:[{name:'', data:C.map(c=>c.ingreso_por_sesion), colors:C.map(c=>c.ingreso_por_sesion<2?'#ff6b81':'#00d9ff')}], xFmt:v=>'US$ '+fmt.dec(v,2)});
     $('#tb-can').innerHTML = `<thead><tr><th>${L('Canal','Channel')}</th><th class="num">${L('% sesiones','% sessions')}</th><th class="num">${L('% ingresos','% revenue')}</th><th class="num">${L('Conversión','Conversion')}</th></tr></thead><tbody>` +
       C.map(c=>`<tr><td>${c.canal}</td><td class="num">${fmt.pct(c['% sesiones'],0)}</td><td class="num">${fmt.pct(c['% ingresos'],0)}</td><td class="num">${fmt.pct(c.conversion,1)}</td></tr>`).join('')+'</tbody>';
 
     const S = T.seg;
-    DC.bars($('#ch-disp'), {labels:S.map(s=>L(...DISP[s.dispositivo])), yMax:.8, series:[{name:'A · control', data:S.map(s=>s.A), color:'#6c7465'},{name:L('B · una página','B · one page'), data:S.map(s=>s.B), color:'#c5f23a'}], yFmt:v=>Math.round(v*100)+'%', tipFmt:v=>fmt.pct(v,1)});
+    DC.bars($('#ch-disp'), {labels:S.map(s=>L(...DISP[s.dispositivo])), yMax:.8, series:[{name:'A · control', data:S.map(s=>s.A), color:'#8491a5'},{name:L('B · una página','B · one page'), data:S.map(s=>s.B), color:'#00d9ff'}], yFmt:v=>Math.round(v*100)+'%', tipFmt:v=>fmt.pct(v,1)});
     calc();
 
     const DS = L([

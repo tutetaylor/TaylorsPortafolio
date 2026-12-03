@@ -5,10 +5,10 @@
 <title>Fintech: detección de fraude — Mateo Taylor</title>
 <meta name="title-en" content="Fintech: fraud detection — Mateo Taylor">
 <meta name="description" content="Modelo de machine learning para detectar fraude en pagos con tarjeta, con umbral optimizado por costo. Proyecto de Mateo Taylor.">
-<meta name="theme-color" content="#0c0e0b">
+<meta name="theme-color" content="#080b12">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/dash.css">
 <style>.thr-out{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 14px}@media (max-width:900px){.thr-out{grid-template-columns:1fr 1fr}}</style>
 </head>
@@ -116,27 +116,27 @@
 
     // PR curves interpolated on a recall grid
     const grid = Array.from({length:51},(_,k)=>k/50);
-    const cols = {'Regla actual':'#e86f5a','Regresión logística':'#5fd4c4','Random forest':'#f2c14e','Gradient boosting':'#c5f23a'};
+    const cols = {'Regla actual':'#ff6b81','Regresión logística':'#176bff','Random forest':'#7fb2ff','Gradient boosting':'#00d9ff'};
     const ser = Object.entries(D.pr).map(([n,c])=>({name:L(...MOD[n])+' · '+fmt.dec(c.ap,2), color:cols[n], dash:n==='Regla actual', width:n==='Gradient boosting'?2.6:1.6,
       data:grid.map(r=>{ let best=null; c.r.forEach((rv,i)=>{ if(rv>=r-1e-9) best = best==null? c.p[i] : Math.max(best,c.p[i]); }); return best; })}));
     DC.line($('#ch-pr'), {labels:grid.map(r=>Math.round(r*100)+'%'), yMin:0, yMax:1, series:ser, yFmt:v=>Math.round(v*100)+'%', tipFmt:v=>fmt.pct(v,0)});
 
-    const rows = [['nada',L('Sin control','No control'),'#e86f5a'],['regla',L('Regla actual','Current rule'),'#f2c14e'],['umbral',L('Modelo · umbral único','Model · single threshold'),'#5fd4c4'],['modelo',L('Modelo · pérdida esperada','Model · expected loss'),'#c5f23a']];
+    const rows = [['nada',L('Sin control','No control'),'#ff6b81'],['regla',L('Regla actual','Current rule'),'#7fb2ff'],['umbral',L('Modelo · umbral único','Model · single threshold'),'#176bff'],['modelo',L('Modelo · pérdida esperada','Model · expected loss'),'#00d9ff']];
     DC.bars($('#ch-cost'), {horizontal:true, labels:rows.map(r=>r[1]), labelW:176, series:[{name:'', data:rows.map(r=>CP[r[0]].costo_total), colors:rows.map(r=>r[2])}], xFmt:v=>fmt.usdk(v), tipFmt:fmt.usd});
     $('#tb-comp').innerHTML = `<thead><tr><th></th><th class="num">${L('Alertas','Alerts')}</th><th class="num">Recall</th><th class="num">${L('Precisión','Precision')}</th></tr></thead><tbody>` +
       rows.slice(1).map(r=>`<tr><td>${r[1]}</td><td class="num">${fmt.int(CP[r[0]].alertas)}</td><td class="num">${fmt.pct(CP[r[0]].recall,0)}</td><td class="num">${fmt.pct(CP[r[0]].precision,0)}</td></tr>`).join('')+'</tbody>';
 
     DC.line($('#ch-thr'), {labels:CV.umbral.map(u=>fmt.dec(u,u<.01?3:2)), series:[
-      {name:L('Costo con umbral único','Cost with single threshold'), data:CV.costo_total, color:'#5fd4c4'},
-      {name:L('Pérdida esperada','Expected loss'), data:CV.umbral.map(()=>CP.modelo.costo_total), color:'#c5f23a', dash:true},
-      {name:L('Regla actual','Current rule'), data:CV.umbral.map(()=>CP.regla.costo_total), color:'#f2c14e', dash:true}],
+      {name:L('Costo con umbral único','Cost with single threshold'), data:CV.costo_total, color:'#176bff'},
+      {name:L('Pérdida esperada','Expected loss'), data:CV.umbral.map(()=>CP.modelo.costo_total), color:'#00d9ff', dash:true},
+      {name:L('Regla actual','Current rule'), data:CV.umbral.map(()=>CP.regla.costo_total), color:'#7fb2ff', dash:true}],
       yMin:0, yFmt:v=>'$'+(v/1000).toFixed(0)+'k', tipFmt:fmt.usd});
     thrUpdate();
 
-    DC.bars($('#ch-hora'), {labels:D.hora.map((_,h)=>String(h)), series:[{name:L('Tasa de fraude','Fraud rate'), data:D.hora, colors:D.hora.map((_,h)=>h<6?'#e86f5a':'#3a4234')}], yFmt:v=>fmt.pct(v,1), tipFmt:v=>fmt.pct(v,2)});
-    DC.bars($('#ch-monto'), {labels:D.tramos.labels, labelGap:44, series:[{name:L('Tasa de fraude','Fraud rate'), data:D.tramos.tasa, colors:D.tramos.tasa.map(v=>v>.02?'#e86f5a':'#3a4234')}], yFmt:v=>fmt.pct(v,0), tipFmt:v=>fmt.pct(v,2)});
-    DC.bars($('#ch-rubro'), {horizontal:true, labels:D.rubro.map(r=>L(r.rubro,RUB[r.rubro])), labelW:160, series:[{name:'', data:D.rubro.map(r=>r.tasa), colors:D.rubro.map(r=>r.tasa>.02?'#e86f5a':'#6c7465')}], xFmt:v=>fmt.pct(v,1)});
-    DC.bars($('#ch-imp'), {horizontal:true, labels:D.importancia.map(r=>L(r.variable,VAR[r.variable]||r.variable)), labelW:170, series:[{name:'', data:D.importancia.map(r=>Math.max(0,r.importancia)), color:'#c5f23a'}], xFmt:v=>fmt.dec(v,3)});
+    DC.bars($('#ch-hora'), {labels:D.hora.map((_,h)=>String(h)), series:[{name:L('Tasa de fraude','Fraud rate'), data:D.hora, colors:D.hora.map((_,h)=>h<6?'#ff6b81':'#2a3650')}], yFmt:v=>fmt.pct(v,1), tipFmt:v=>fmt.pct(v,2)});
+    DC.bars($('#ch-monto'), {labels:D.tramos.labels, labelGap:44, series:[{name:L('Tasa de fraude','Fraud rate'), data:D.tramos.tasa, colors:D.tramos.tasa.map(v=>v>.02?'#ff6b81':'#2a3650')}], yFmt:v=>fmt.pct(v,0), tipFmt:v=>fmt.pct(v,2)});
+    DC.bars($('#ch-rubro'), {horizontal:true, labels:D.rubro.map(r=>L(r.rubro,RUB[r.rubro])), labelW:160, series:[{name:'', data:D.rubro.map(r=>r.tasa), colors:D.rubro.map(r=>r.tasa>.02?'#ff6b81':'#8491a5')}], xFmt:v=>fmt.pct(v,1)});
+    DC.bars($('#ch-imp'), {horizontal:true, labels:D.importancia.map(r=>L(r.variable,VAR[r.variable]||r.variable)), labelW:170, series:[{name:'', data:D.importancia.map(r=>Math.max(0,r.importancia)), color:'#00d9ff'}], xFmt:v=>fmt.dec(v,3)});
 
     const F = L([
       ['La regla actual casi no ordena el riesgo','PR-AUC 0,03: marca todo lo que supera US$ 300 y deja pasar el 61% de los fraudes.'],
