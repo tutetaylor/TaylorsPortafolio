@@ -5,10 +5,10 @@
 <title>Bicis públicas: pronóstico de demanda — Mateo Taylor</title>
 <meta name="title-en" content="Bike share: demand forecasting — Mateo Taylor">
 <meta name="description" content="Pronóstico horario de demanda de bicicletas públicas en Buenos Aires con clima y calendario. Proyecto de Mateo Taylor.">
-<meta name="theme-color" content="#0c0e0b">
+<meta name="theme-color" content="#080b12">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/dash.css">
 </head>
 <body>
@@ -110,7 +110,7 @@
 
   function escRender(){
     const E = D.escenario, I = E.intensidades[esc], hrs = Array.from({length:24},(_,h)=>h+'h');
-    DC.line($('#ch-esc'), {labels:hrs, yMin:0, series:[{name:L('Día seco','Dry day'), data:E.seco, color:'#c5f23a'},{name:L('Con lluvia','With rain'), data:I.pred, color:'#5fd4c4'}], tipFmt:v=>fmt.int(v)+L(' viajes',' trips')});
+    DC.line($('#ch-esc'), {labels:hrs, yMin:0, series:[{name:L('Día seco','Dry day'), data:E.seco, color:'#00d9ff'},{name:L('Con lluvia','With rain'), data:I.pred, color:'#176bff'}], tipFmt:v=>fmt.int(v)+L(' viajes',' trips')});
     const s1 = E.seco.reduce((a,b)=>a+b,0), s2 = I.pred.reduce((a,b)=>a+b,0);
     $('#esc-k').innerHTML = kpi(L('Día seco','Dry day'), fmt.int(s1), L('viajes','trips')) + kpi(L('Con lluvia','With rain'), fmt.int(s2), fmt.dec(I.mm,1)+' mm/h') + kpi(L('Caída del día','Daily drop'), '−'+fmt.pct(I.perdida,0), L('menos bicis a redistribuir','fewer bikes to rebalance'));
   }
@@ -132,18 +132,18 @@
     $('#cap-sem').textContent = L(`Del ${S.labels[0].slice(8,10)}/${S.labels[0].slice(5,7)} al ${S.labels[167].slice(8,10)}/${S.labels[167].slice(5,7)}/2025. Llovió el ${join(dl,' y el ')}: el modelo anticipa la caída que el baseline no ve.`,
                                   `${S.labels[0].slice(5,7)}/${S.labels[0].slice(8,10)} to ${S.labels[167].slice(5,7)}/${S.labels[167].slice(8,10)}/2025. It rained on ${join(dl.map(x=>x.split('/').reverse().join('/')),' and ')}: the model anticipates the drop the baseline misses.`);
     DC.line($('#ch-sem'), {labels:S.labels.map(semLab), labelGap:130, yMin:0, series:[
-      {name:L('Real','Actual'), data:S.real, color:'#9ba393', width:2.4},
-      {name:L('Pronóstico','Forecast'), data:S.pred, color:'#c5f23a', width:1.8},
-      {name:L('Igual que la semana pasada','Same as last week'), data:S.base, color:'#f2c14e', dash:true, width:1.2}], tipFmt:v=>fmt.int(v)});
+      {name:L('Real','Actual'), data:S.real, color:'#a9b6c8', width:2.4},
+      {name:L('Pronóstico','Forecast'), data:S.pred, color:'#00d9ff', width:1.8},
+      {name:L('Igual que la semana pasada','Same as last week'), data:S.base, color:'#7fb2ff', dash:true, width:1.2}], tipFmt:v=>fmt.int(v)});
 
     const Ms = [...M].sort((a,b)=>a.WAPE-b.WAPE);
-    DC.bars($('#ch-mod'), {horizontal:true, labels:Ms.map(m=>L(...MOD[m.modelo])), labelW:180, series:[{name:'', data:Ms.map(m=>m.WAPE), colors:Ms.map(m=>m.modelo==='Gradient boosting'?'#c5f23a':m.modelo==='Regresión Ridge'?'#5fd4c4':'#6c7465')}], xFmt:v=>fmt.pct(v,1)});
-    DC.line($('#ch-err'), {labels:Array.from({length:24},(_,h)=>h+'h'), yMin:0, series:[{name:'Gradient boosting', data:D.por_hora.modelo, color:'#c5f23a'},{name:L('Igual que la semana pasada','Same as last week'), data:D.por_hora.base, color:'#f2c14e', dash:true}], tipFmt:v=>fmt.int(v)+L(' viajes',' trips')});
+    DC.bars($('#ch-mod'), {horizontal:true, labels:Ms.map(m=>L(...MOD[m.modelo])), labelW:180, series:[{name:'', data:Ms.map(m=>m.WAPE), colors:Ms.map(m=>m.modelo==='Gradient boosting'?'#00d9ff':m.modelo==='Regresión Ridge'?'#176bff':'#8491a5')}], xFmt:v=>fmt.pct(v,1)});
+    DC.line($('#ch-err'), {labels:Array.from({length:24},(_,h)=>h+'h'), yMin:0, series:[{name:'Gradient boosting', data:D.por_hora.modelo, color:'#00d9ff'},{name:L('Igual que la semana pasada','Same as last week'), data:D.por_hora.base, color:'#7fb2ff', dash:true}], tipFmt:v=>fmt.int(v)+L(' viajes',' trips')});
     escRender();
-    DC.bars($('#ch-imp'), {horizontal:true, labels:D.importancia.map(r=>L(r.variable,VAR[r.variable]||r.variable)), labelW:180, series:[{name:'', data:D.importancia.map(r=>Math.max(0,r.valor)), color:'#c5f23a'}], xFmt:v=>fmt.int(v)});
-    DC.bars($('#ch-lluvia'), {labels:D.lluvia.labels.map(l=>L(l,LLU[l])), labelGap:80, yMax:1.2, series:[{name:L('Demanda relativa','Relative demand'), data:D.lluvia.valores, colors:['#c5f23a','#5fd4c4','#f2c14e','#e86f5a']}], yFmt:v=>Math.round(v*100)+'%', tipFmt:v=>fmt.pct(v,0)});
-    DC.line($('#ch-temp'), {labels:D.temp.labels, yMin:.4, yMax:1.2, series:[{name:L('Demanda relativa','Relative demand'), data:D.temp.valores, color:'#c5f23a'}], yFmt:v=>Math.round(v*100)+'%', tipFmt:v=>fmt.pct(v,0)});
-    DC.line($('#ch-dia'), {labels:D.diario.fechas.map(f=>f.slice(5,7)+'/'+f.slice(2,4)), yMin:0, series:[{name:L('Viajes del día (muestra semanal)','Daily trips (weekly sample)'), data:D.diario.viajes, color:'#3a4234', width:1.2},{name:L('Media móvil 28 días','28-day moving average'), data:D.diario.media, color:'#c5f23a', width:2.4}], yFmt:v=>(v/1000).toFixed(0)+'k', tipFmt:v=>fmt.int(v)});
+    DC.bars($('#ch-imp'), {horizontal:true, labels:D.importancia.map(r=>L(r.variable,VAR[r.variable]||r.variable)), labelW:180, series:[{name:'', data:D.importancia.map(r=>Math.max(0,r.valor)), color:'#00d9ff'}], xFmt:v=>fmt.int(v)});
+    DC.bars($('#ch-lluvia'), {labels:D.lluvia.labels.map(l=>L(l,LLU[l])), labelGap:80, yMax:1.2, series:[{name:L('Demanda relativa','Relative demand'), data:D.lluvia.valores, colors:['#00d9ff','#176bff','#7fb2ff','#ff6b81']}], yFmt:v=>Math.round(v*100)+'%', tipFmt:v=>fmt.pct(v,0)});
+    DC.line($('#ch-temp'), {labels:D.temp.labels, yMin:.4, yMax:1.2, series:[{name:L('Demanda relativa','Relative demand'), data:D.temp.valores, color:'#00d9ff'}], yFmt:v=>Math.round(v*100)+'%', tipFmt:v=>fmt.pct(v,0)});
+    DC.line($('#ch-dia'), {labels:D.diario.fechas.map(f=>f.slice(5,7)+'/'+f.slice(2,4)), yMin:0, series:[{name:L('Viajes del día (muestra semanal)','Daily trips (weekly sample)'), data:D.diario.viajes, color:'#2a3650', width:1.2},{name:L('Media móvil 28 días','28-day moving average'), data:D.diario.media, color:'#00d9ff', width:2.4}], yFmt:v=>(v/1000).toFixed(0)+'k', tipFmt:v=>fmt.int(v)});
 
     const C = D.calendario;
     const F = L([
